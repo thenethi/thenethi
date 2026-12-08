@@ -39,6 +39,6 @@
       <animateTransform attributeName="transform" type="translate" values="-600 0;0 0" dur="10s" repeatCount="indefinite"/>
     </path>
     <text class="t name" x="600" y="112" text-anchor="middle" fill="url(#txt)">Aravind Nethi</text>
-    <text class="t sub" x="600" y="156" text-anchor="middle">Founder &amp; Lead Engineer @ Showcaseme  ·  Tech Team Lead @ Geeth LLC</text>
+    <text class="t sub" x="600" y="156" text-anchor="middle">Lead Engineer @ Showcaseme  ·  Tech Team Lead @ Geeth LLC</text>
   </g>
 </svg>

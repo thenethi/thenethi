@@ -60,7 +60,7 @@ header = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" v
       <animateTransform attributeName="transform" type="translate" values="-600 0;0 0" dur="10s" repeatCount="indefinite"/>
     </path>
     <text class="t name" x="600" y="112" text-anchor="middle" fill="url(#txt)">Aravind Nethi</text>
-    <text class="t sub" x="600" y="156" text-anchor="middle">Founder &amp; Lead Engineer @ Showcaseme  ·  Tech Team Lead @ Geeth LLC</text>
+    <text class="t sub" x="600" y="156" text-anchor="middle">Lead Engineer @ Showcaseme  ·  Tech Team Lead @ Geeth LLC</text>
   </g>
 </svg>
 """
@@ -70,7 +70,7 @@ open(f"{OUT}/header.svg", "w").write(header)
 PROMPT = "aravind@showcaseme:~$ "
 lines = [
     ("cmd", "whoami"),
-    ("out", "Aravind Nethi · full-stack engineer & startup founder · Hyderabad, IN"),
+    ("out", "Aravind Nethi · lead full-stack engineer · Hyderabad, IN"),
     ("cmd", "cat now.txt"),
     ("out", "> building showcaseme.in, an AI career platform (540+ sign-ups, 300+ portfolios)"),
     ("out", "> leading 4 engineers on Maya, an AI drag-and-drop app builder @ Geeth LLC"),

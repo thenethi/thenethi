@@ -14,9 +14,9 @@
   </rect></clipPath>
   <text x="28" y="80" clip-path="url(#c0)"><tspan fill="#7ee787">aravind@showcaseme</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#79c0ff">~</tspan><tspan fill="#8b949e">$ </tspan><tspan fill="#f0f6fc">whoami</tspan></text>
   <clipPath id="c1"><rect x="28" y="90" width="0" height="30">
-    <animate attributeName="width" values="0;0;670;670;0" keyTimes="0.0000;0.0809;0.0923;0.9818;1.0000" dur="22.0s" repeatCount="indefinite"/>
+    <animate attributeName="width" values="0;0;544;544;0" keyTimes="0.0000;0.0809;0.0923;0.9818;1.0000" dur="22.0s" repeatCount="indefinite"/>
   </rect></clipPath>
-  <text x="28" y="110" clip-path="url(#c1)"><tspan fill="#c9d1d9">Aravind Nethi · full-stack engineer &amp; startup founder · Hyderabad, IN</tspan></text>
+  <text x="28" y="110" clip-path="url(#c1)"><tspan fill="#c9d1d9">Aravind Nethi · lead full-stack engineer · Hyderabad, IN</tspan></text>
   <clipPath id="c2"><rect x="28" y="120" width="0" height="30">
     <animate attributeName="width" values="0;0;212;212;322;322;0" keyTimes="0.0000;0.1014;0.1018;0.1173;0.1573;0.9818;1.0000" dur="22.0s" repeatCount="indefinite"/>
   </rect></clipPath>

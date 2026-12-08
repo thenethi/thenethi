@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/header.svg" width="100%" alt="Aravind Nethi: Founder & Lead Engineer at Showcaseme, Tech Team Lead at Geeth LLC">
+  <img src="./assets/header.svg" width="100%" alt="Aravind Nethi: Lead Engineer at Showcaseme, Tech Team Lead at Geeth LLC">
 </p>
 
 <h2 align="center">Hey there, I'm Aravind <img src="https://raw.githubusercontent.com/MartinHeinz/MartinHeinz/master/wave.gif" width="30" alt="wave"></h2>
@@ -21,13 +21,13 @@
 
 ```ts
 const aravind = {
-  role:       ["Founder & Lead Engineer @ Showcaseme", "Tech Team Lead @ Geeth LLC"],
-  location:   "Hyderabad, India 🇮🇳",
-  building:   "showcaseme.in: AI career platform (540+ sign-ups, 300+ portfolios)",
-  backedBy:   ["NVIDIA Inception", "Microsoft for Startups", "Claude for Startups", "DPIIT-recognised"],
-  loves:      ["microservices", "event-driven systems", "LLM products", "shipping with tests"],
-  education:  "B.Tech CSE (AI & ML), Malla Reddy University · CGPA 8.62",
-  askMeAbout: ["NestJS", "RabbitMQ", "AWS", "MCP servers", "voice AI agents"],
+  role:        ["Lead Engineer @ Showcaseme", "Tech Team Lead @ Geeth LLC"],
+  location:    "Hyderabad, India 🇮🇳",
+  building:    "showcaseme.in: AI career platform (540+ sign-ups, 300+ portfolios)",
+  recognition: ["NVIDIA Inception", "Microsoft for Startups", "Claude for Startups", "DPIIT-recognised"],
+  loves:       ["microservices", "event-driven systems", "LLM products", "shipping with tests"],
+  education:   "B.Tech CSE (AI & ML), Malla Reddy University · CGPA 8.62",
+  askMeAbout:  ["NestJS", "RabbitMQ", "AWS", "MCP servers", "voice AI agents"],
 };
 ```
 
