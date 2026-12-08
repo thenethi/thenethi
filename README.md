@@ -47,7 +47,7 @@ const aravind = {
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🎙️ AI Interviewer</h3>
+      <h3>🎙️ <a href="https://showcaseme.in/ai-interview">AI Interviewer</a></h3>
       20-minute video interviews across <b>21 interview types</b>. It asks about your own work, follows up, scores each skill against a rubric and shows a stronger answer. Passing earns a <b>Verified badge</b>.
       <br><br>
       <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
@@ -56,7 +56,7 @@ const aravind = {
       <img src="https://img.shields.io/badge/LLMs-7c3aed?style=flat-square&logo=openai&logoColor=white">
     </td>
     <td width="50%" valign="top">
-      <h3>🔌 Claude &amp; ChatGPT Connector</h3>
+      <h3>🔌 <a href="https://showcaseme.in/help/claude-integration">Claude &amp; ChatGPT Connector</a></h3>
       An <b>MCP server with 15 tools</b> to design, preview and publish a portfolio, or set up a practice interview, right from a chat. Secured with <b>OAuth 2.1 + PKCE</b> and listed in Claude's connector directory.
       <br><br>
       <img src="https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white">
@@ -66,7 +66,7 @@ const aravind = {
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>✍️ AI Writer &amp; Ask Showcaseme</h3>
+      <h3>✍️ <a href="https://showcaseme.in/showcaseme-ai">AI Writer &amp; Ask Showcaseme</a></h3>
       <b>10 AI writing tasks</b> (resume import, job match, bios and more) in one Python worker over RabbitMQ, with contact details replaced by placeholders first. Plus a <b>RAG assistant</b> over the product docs.
       <br><br>
       <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
@@ -144,13 +144,21 @@ const aravind = {
 
 ## 🏅 Certifications
 
+<p align="center"><sub>Click a badge to verify it.</sub></p>
+
 <p align="center">
-  <img src="https://img.shields.io/badge/Claude_Certified_Architect-Professional-D97757?style=for-the-badge&logo=anthropic&logoColor=white">
-  <img src="https://img.shields.io/badge/Claude_Certified_Developer-Professional-D97757?style=for-the-badge&logo=anthropic&logoColor=white">
+  <a href="https://www.credly.com/badges/83ac0138-2bf2-4b79-ab47-c9339295ef63"><img src="https://img.shields.io/badge/Claude_Certified_Architect-Professional-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude Certified Architect Professional"></a>
+  <a href="https://www.credly.com/badges/54c49b91-e740-433d-979c-a917e010e6f6"><img src="https://img.shields.io/badge/Claude_Certified_Developer-Professional-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude Certified Developer Professional"></a>
   <br>
-  <img src="https://img.shields.io/badge/Claude_Developer_%26_Architect-Foundations-c2703d?style=for-the-badge&logo=anthropic&logoColor=white">
-  <img src="https://img.shields.io/badge/AWS_Academy-ML_Foundations-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white">
-  <img src="https://img.shields.io/badge/Salesforce-Developer_Virtual_Internship-00A1E0?style=for-the-badge&logo=salesforce&logoColor=white">
+  <a href="https://www.credly.com/badges/9d24dd81-5d86-45fe-8639-e9947415f741"><img src="https://img.shields.io/badge/Claude_Certified_Developer-Foundations-c2703d?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude Certified Developer Foundations"></a>
+  <a href="https://www.credly.com/badges/dc6f54e8-6109-478f-b457-1587915dc099"><img src="https://img.shields.io/badge/Claude_Certified_Architect-Foundations-c2703d?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude Certified Architect Foundations"></a>
+  <br>
+  <a href="https://academy.claude.com/verify/dd5eae0f0bdffc07f3e6174591fa57d5"><img src="https://img.shields.io/badge/Claude_Code-101-191919?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude Code 101"></a>
+  <a href="https://academy.claude.com/verify/0e173764948753a889539030a3e310d2"><img src="https://img.shields.io/badge/Claude-101-191919?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude 101"></a>
+  <a href="https://www.salesforce.com/trailblazer/aravindnethi"><img src="https://img.shields.io/badge/Salesforce-Developer_Virtual_Internship-00A1E0?style=for-the-badge&logo=salesforce&logoColor=white" alt="Salesforce Developer Virtual Internship"></a>
+  <br>
+  <a href="https://www.credly.com/badges/3951b6e9-d745-4a59-80fa-2a89a8884dec"><img src="https://img.shields.io/badge/AWS_Academy-ML_Foundations-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" alt="AWS Academy ML Foundations"></a>
+  <a href="https://certificates.ccbp.in/academy/react-js?id=CJMLZAWCBE"><img src="https://img.shields.io/badge/React_JS-NxtWave-20232A?style=for-the-badge&logo=react&logoColor=white" alt="React JS NxtWave"></a>
 </p>
 
 <p align="center">
