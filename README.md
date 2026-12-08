@@ -24,7 +24,6 @@ const aravind = {
   role:        ["Lead Engineer @ Showcaseme", "Tech Team Lead @ Geeth LLC"],
   location:    "Hyderabad, India 🇮🇳",
   building:    "showcaseme.in: AI career platform (540+ sign-ups, 300+ portfolios)",
-  recognition: ["NVIDIA Inception", "Microsoft for Startups", "Claude for Startups", "DPIIT-recognised"],
   loves:       ["microservices", "event-driven systems", "LLM products", "shipping with tests"],
   education:   "B.Tech CSE (AI & ML), Malla Reddy University · CGPA 8.62",
   askMeAbout:  ["NestJS", "RabbitMQ", "AWS", "MCP servers", "voice AI agents"],
