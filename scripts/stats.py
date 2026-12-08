@@ -1,11 +1,14 @@
-"""Builds the GitHub stats and top-languages cards for the profile README.
+"""Builds the GitHub stats, languages and contribution-graph cards for the
+profile README, adding up several GitHub accounts that belong to one person.
 
 Runs in GitHub Actions, so the cards are self-hosted and do not depend on any
-third-party stats service. With only the workflow's GITHUB_TOKEN the cards
-count public activity; add a STATS_TOKEN secret (a personal access token with
-read:user) to count private contributions as well.
+third-party stats service. Only data GitHub shows publicly is read: public
+repos, and private contribution *counts* for accounts that turned on
+"Private contributions" on their profile. No repo names or code from private
+work appear on the cards.
 
-Usage: python scripts/stats.py <username> <output-dir>
+Usage: python scripts/stats.py <login[,login...]> <output-dir>
+       (the first login is the main profile)
 """
 import datetime as dt
 import json
@@ -50,9 +53,10 @@ def fetch(login: str, token: str) -> dict:
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         body = json.load(resp)
-    if body.get("errors"):
-        raise SystemExit(f"GitHub API error: {body['errors']}")
-    return body["data"]["user"]
+    user = (body.get("data") or {}).get("user")
+    if user is None:
+        print(f"warning: skipping {login}: {body.get('errors')}", file=sys.stderr)
+    return user
 
 
 def streaks(days: list) -> tuple:
@@ -77,28 +81,39 @@ def streaks(days: list) -> tuple:
 IGNORED_LANGUAGES = {"Jupyter Notebook"}
 
 
-def summarize(user: dict) -> dict:
-    repos = user["repositories"]["nodes"]
+def summarize(users: list) -> dict:
     langs: dict = {}
-    for repo in repos:
-        for edge in repo["languages"]["edges"]:
-            name = edge["node"]["name"]
-            if name in IGNORED_LANGUAGES:
-                continue
-            entry = langs.setdefault(name, {"size": 0, "color": edge["node"]["color"] or "#8b949e"})
-            entry["size"] += edge["size"]
-    cc = user["contributionsCollection"]
-    days = [d for w in cc["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
+    per_day: dict = {}
+    totals = dict(stars=0, repos=0, followers=0, prs=0, issues=0, commits=0,
+                  private=0, contributions=0)
+    for user in users:
+        repos = user["repositories"]["nodes"]
+        for repo in repos:
+            for edge in repo["languages"]["edges"]:
+                name = edge["node"]["name"]
+                if name in IGNORED_LANGUAGES:
+                    continue
+                entry = langs.setdefault(name, {"size": 0, "color": edge["node"]["color"] or "#8b949e"})
+                entry["size"] += edge["size"]
+        cc = user["contributionsCollection"]
+        for w in cc["contributionCalendar"]["weeks"]:
+            for d in w["contributionDays"]:
+                per_day[d["date"]] = per_day.get(d["date"], 0) + d["contributionCount"]
+        totals["stars"] += sum(r["stargazerCount"] for r in repos)
+        totals["repos"] += user["repositories"]["totalCount"]
+        totals["followers"] += user["followers"]["totalCount"]
+        totals["prs"] += user["pullRequests"]["totalCount"]
+        totals["issues"] += user["issues"]["totalCount"]
+        totals["commits"] += cc["totalCommitContributions"]
+        totals["private"] += cc.get("restrictedContributionsCount", 0)
+        # The calendar total already includes shared private contribution counts.
+        totals["contributions"] += cc["contributionCalendar"]["totalContributions"]
+    days = [{"date": k, "contributionCount": v} for k, v in sorted(per_day.items())]
     current, longest = streaks(days)
     return {
-        "stars": sum(r["stargazerCount"] for r in repos),
-        "repos": user["repositories"]["totalCount"],
-        "followers": user["followers"]["totalCount"],
-        "prs": user["pullRequests"]["totalCount"],
-        "issues": user["issues"]["totalCount"],
-        "commits": cc["totalCommitContributions"],
-        "contributions": cc["contributionCalendar"]["totalContributions"]
-        + cc.get("restrictedContributionsCount", 0),
+        **totals,
+        "accounts": len(users),
+        "days": days,
         "current_streak": current,
         "longest_streak": longest,
         "languages": sorted(langs.items(), key=lambda kv: -kv[1]["size"])[:8],
@@ -127,9 +142,9 @@ def stats_card(s: dict) -> str:
     w, h = 495, 210
     rows = [
         ("★", "#e3b341", "Total stars", s["stars"]),
-        ("⎇", "#7ee787", "Commits (past year)", s["commits"]),
+        ("⎇", "#7ee787", "Public commits (past year)", s["commits"]),
+        ("🔒", "#8b949e", "Private contributions", s["private"]),
         ("⇄", "#79c0ff", "Pull requests", s["prs"]),
-        ("◉", "#ff7b72", "Issues", s["issues"]),
         ("▣", "#d2a8ff", "Public repos", s["repos"]),
     ]
     body = []
@@ -157,7 +172,7 @@ def stats_card(s: dict) -> str:
   <circle class="ring" cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#a78bfa" stroke-width="9"
           stroke-linecap="round" transform="rotate(-90 {cx} {cy})"/>
   <text class="t" x="{cx}" y="{cy + 3}" text-anchor="middle" font-size="24" font-weight="800" fill="#e6edf3">{fmt(s['contributions'])}</text>
-  <text class="t l" x="{cx}" y="{cy + 22}" text-anchor="middle" font-size="11">contributions</text>
+  <text class="t l" x="{cx}" y="{cy + 22}" text-anchor="middle" font-size="11">this year</text>
   <text class="t l" x="{cx}" y="{cy + 88}" text-anchor="middle" font-size="12">🔥 {s['current_streak']}d streak · best {s['longest_streak']}d</text>
 </svg>
 """
@@ -198,19 +213,83 @@ def languages_card(s: dict) -> str:
 """
 
 
+def graph_card(s: dict) -> str:
+    """Contribution heatmap for all accounts combined, cells fading in by week."""
+    days = s["days"][-371:]
+    if not days:
+        return ""
+    first = dt.date.fromisoformat(days[0]["date"])
+    offset = (first.weekday() + 1) % 7  # GitHub weeks start on Sunday
+    cell, gap, left, top = 12, 3, 40, 60
+    nweeks = (offset + len(days) + 6) // 7
+    w, h = left + nweeks * (cell + gap) + 20, top + 7 * (cell + gap) + 40
+    nonzero = sorted(d["contributionCount"] for d in days if d["contributionCount"])
+    levels = [nonzero[int(len(nonzero) * q)] for q in (0.25, 0.5, 0.75)] if nonzero else [1, 2, 3]
+    palette = ["#161b22", "#2e1065", "#5b21b6", "#8b5cf6", "#c4b5fd"]
+
+    def color(c: int) -> str:
+        if c == 0:
+            return palette[0]
+        return palette[1 + sum(c > lv for lv in levels)]
+
+    cells, months, last_month = [], [], None
+    for i, d in enumerate(days):
+        idx = i + offset
+        wk, dow = idx // 7, idx % 7
+        x, y = left + wk * (cell + gap), top + dow * (cell + gap)
+        date = dt.date.fromisoformat(d["date"])
+        if dow == 0 and date.month != last_month and wk < nweeks - 1:
+            months.append(f'<text class="t l" x="{x}" y="{top - 8}" font-size="11">{date:%b}</text>')
+            last_month = date.month
+        cells.append(
+            f'<rect class="c" style="animation-delay:{wk * 0.025:.3f}s" x="{x}" y="{y}" width="{cell}" '
+            f'height="{cell}" rx="2.5" fill="{color(d["contributionCount"])}">'
+            f'<title>{d["contributionCount"]} on {d["date"]}</title></rect>'
+        )
+    legend_x = w - 20 - 5 * (cell + gap) - 70
+    legend = "".join(
+        f'<rect x="{legend_x + 35 + i * (cell + gap)}" y="{h - 26}" width="{cell}" height="{cell}" rx="2.5" fill="{c}"/>'
+        for i, c in enumerate(palette)
+    )
+    dlabels = "".join(
+        f'<text class="t l" x="{left - 8}" y="{top + r * (cell + gap) + 10}" text-anchor="end" font-size="10">{n}</text>'
+        for r, n in ((1, "Mon"), (3, "Wed"), (5, "Fri"))
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+  <style>{CARD_STYLE}
+    .c {{ opacity: 0; animation: pop .4s ease-out forwards; }}
+    @keyframes pop {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
+  </style>
+  {BG}
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="url(#bg)" stroke="#30363d"/>
+  <text class="t h" x="{left}" y="30">{s['contributions']:,} contributions in the last year</text>
+  <text class="t l" x="{w - 20}" y="30" text-anchor="end" font-size="12">across {s['accounts']} GitHub accounts</text>
+  {''.join(months)}{dlabels}
+  {''.join(cells)}
+  <text class="t l" x="{legend_x}" y="{h - 16}" font-size="11">Less</text>{legend}
+  <text class="t l" x="{legend_x + 40 + 5 * (cell + gap)}" y="{h - 16}" font-size="11">More</text>
+</svg>
+"""
+
+
 def main() -> None:
-    login, out = sys.argv[1], sys.argv[2]
+    logins, out = sys.argv[1].split(","), sys.argv[2]
     os.makedirs(out, exist_ok=True)
     if os.environ.get("STATS_FIXTURE"):
-        user = json.load(open(os.environ["STATS_FIXTURE"]))
+        fixture = json.load(open(os.environ["STATS_FIXTURE"]))
+        users = [fixture for _ in logins]
     else:
-        user = fetch(login, os.environ["GITHUB_TOKEN"])
-    s = summarize(user)
+        users = [u for u in (fetch(l.strip(), os.environ["GITHUB_TOKEN"]) for l in logins) if u]
+    if not users:
+        raise SystemExit("no accounts could be read")
+    s = summarize(users)
+    with open(os.path.join(out, "graph.svg"), "w") as f:
+        f.write(graph_card(s))
     with open(os.path.join(out, "stats.svg"), "w") as f:
         f.write(stats_card(s))
     with open(os.path.join(out, "languages.svg"), "w") as f:
         f.write(languages_card(s))
-    print(json.dumps({k: v for k, v in s.items() if k != "languages"}))
+    print(json.dumps({k: v for k, v in s.items() if k not in ("languages", "days")}))
 
 
 if __name__ == "__main__":

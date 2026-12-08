@@ -130,15 +130,14 @@ const aravind = {
 ## 📊 GitHub in numbers
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/thenethi/thenethi/output/stats.svg" width="49%" alt="GitHub stats">
-  <img src="https://raw.githubusercontent.com/thenethi/thenethi/output/languages.svg" width="49%" alt="Most used languages">
+  <img src="https://raw.githubusercontent.com/thenethi/thenethi/output/graph.svg" width="100%" alt="Contribution graph across all my GitHub accounts">
 </p>
 
+<p align="center"><sub>Numbers add up my personal, Showcaseme and Geeth LLC GitHub accounts. Private work is counted, never shown.</sub></p>
+
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thenethi/thenethi/output/snake-dark.svg">
-    <img src="https://raw.githubusercontent.com/thenethi/thenethi/output/snake.svg" width="100%" alt="Snake eating my contribution graph">
-  </picture>
+  <img src="https://raw.githubusercontent.com/thenethi/thenethi/output/stats.svg" width="49%" alt="GitHub stats">
+  <img src="https://raw.githubusercontent.com/thenethi/thenethi/output/languages.svg" width="49%" alt="Most used languages">
 </p>
 
 <p align="center"><img src="./assets/divider.svg" width="100%" alt=""></p>
