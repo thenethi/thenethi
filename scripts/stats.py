@@ -1,7 +1,9 @@
 """Builds the GitHub stats and top-languages cards for the profile README.
 
-Runs in GitHub Actions with the workflow's GITHUB_TOKEN, so the cards are
-self-hosted and do not depend on any third-party stats service.
+Runs in GitHub Actions, so the cards are self-hosted and do not depend on any
+third-party stats service. With only the workflow's GITHUB_TOKEN the cards
+count public activity; add a STATS_TOKEN secret (a personal access token with
+read:user) to count private contributions as well.
 
 Usage: python scripts/stats.py <username> <output-dir>
 """
@@ -29,6 +31,7 @@ query($login: String!) {
     }
     contributionsCollection {
       totalCommitContributions
+      restrictedContributionsCount
       contributionCalendar {
         totalContributions
         weeks { contributionDays { contributionCount date } }
@@ -70,12 +73,18 @@ def streaks(days: list) -> tuple:
     return current, longest
 
 
+# Notebook output inflates byte counts, so it is left out of the language card.
+IGNORED_LANGUAGES = {"Jupyter Notebook"}
+
+
 def summarize(user: dict) -> dict:
     repos = user["repositories"]["nodes"]
     langs: dict = {}
     for repo in repos:
         for edge in repo["languages"]["edges"]:
             name = edge["node"]["name"]
+            if name in IGNORED_LANGUAGES:
+                continue
             entry = langs.setdefault(name, {"size": 0, "color": edge["node"]["color"] or "#8b949e"})
             entry["size"] += edge["size"]
     cc = user["contributionsCollection"]
@@ -88,7 +97,8 @@ def summarize(user: dict) -> dict:
         "prs": user["pullRequests"]["totalCount"],
         "issues": user["issues"]["totalCount"],
         "commits": cc["totalCommitContributions"],
-        "contributions": cc["contributionCalendar"]["totalContributions"],
+        "contributions": cc["contributionCalendar"]["totalContributions"]
+        + cc.get("restrictedContributionsCount", 0),
         "current_streak": current,
         "longest_streak": longest,
         "languages": sorted(langs.items(), key=lambda kv: -kv[1]["size"])[:8],

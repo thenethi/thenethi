@@ -19,7 +19,8 @@ jobs:
 
       - name: Generate stats and languages cards
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional STATS_TOKEN (PAT with read:user) also counts private work.
+          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
         run: python3 scripts/stats.py ${{ github.repository_owner }} dist
 
       - name: Generate contribution snake
