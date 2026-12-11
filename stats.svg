@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="210" viewBox="0 0 495 210">
+  <style>
+    .t { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .h { font-size: 18px; font-weight: 700; fill: #e6edf3; }
+    .l { font-size: 14px; fill: #8b949e; }
+    .v { font-size: 15px; font-weight: 700; fill: #e6edf3; }
+    .row { opacity: 0; animation: in .6s ease-out forwards; }
+    @keyframes in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+
+    .ring { stroke-dasharray: 377.0; stroke-dashoffset: 377.0; animation: draw 1.6s ease-out .3s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+  </style>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#161b2e"/>
+  </linearGradient></defs>
+  <rect x="0.5" y="0.5" width="494" height="209" rx="12" fill="url(#bg)" stroke="#30363d"/>
+  <text class="t h" x="25" y="38">Aravind's GitHub stats</text>
+  <g class="row" style="animation-delay:0.20s"><text class="t" x="25" y="78" fill="#e3b341" font-size="15">★</text><text class="t l" x="48" y="78">Total stars</text><text class="t v" x="285" y="78" text-anchor="end">0</text></g><g class="row" style="animation-delay:0.35s"><text class="t" x="25" y="103" fill="#7ee787" font-size="15">⎇</text><text class="t l" x="48" y="103">Public commits (past year)</text><text class="t v" x="285" y="103" text-anchor="end">136</text></g><g class="row" style="animation-delay:0.50s"><text class="t" x="25" y="128" fill="#8b949e" font-size="15">🔒</text><text class="t l" x="48" y="128">Private contributions</text><text class="t v" x="285" y="128" text-anchor="end">4,657</text></g><g class="row" style="animation-delay:0.65s"><text class="t" x="25" y="153" fill="#79c0ff" font-size="15">⇄</text><text class="t l" x="48" y="153">Pull requests</text><text class="t v" x="285" y="153" text-anchor="end">4</text></g><g class="row" style="animation-delay:0.80s"><text class="t" x="25" y="178" fill="#d2a8ff" font-size="15">▣</text><text class="t l" x="48" y="178">Public repos</text><text class="t v" x="285" y="178" text-anchor="end">6</text></g>
+  <circle cx="395" cy="108" r="60" fill="none" stroke="#21262d" stroke-width="9"/>
+  <circle class="ring" cx="395" cy="108" r="60" fill="none" stroke="#a78bfa" stroke-width="9"
+          stroke-linecap="round" transform="rotate(-90 395 108)"/>
+  <text class="t" x="395" y="111" text-anchor="middle" font-size="24" font-weight="800" fill="#e6edf3">4,801</text>
+  <text class="t l" x="395" y="130" text-anchor="middle" font-size="11">this year</text>
+  <text class="t l" x="395" y="196" text-anchor="middle" font-size="12">🔥 57d streak · best 57d</text>
+</svg>
